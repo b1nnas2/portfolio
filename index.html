@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="순수 HTML, CSS, JavaScript로 만든 반응형 포트폴리오 웹사이트" />
+  <meta name="color-scheme" content="light dark" />
+  <title>서빛나 | Portfolio</title>
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+
+  <!-- 웹 폰트 (허용됨): Pretendard -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- 외부 JS: defer → HTML 파싱이 끝난 뒤 실행되므로 DOM을 안전하게 선택할 수 있다 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- ================= Header / Navigation ================= -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a href="#hero" class="nav__logo" aria-label="홈으로 이동">
+        Bitna<span class="nav__logo-dot">.</span>dev
+      </a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환" aria-pressed="false">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__greeting reveal">Hello! 👋</p>
+        <h1 class="hero__title reveal" id="hero-title">
+          저는 <span class="hero__name">서빛나</span>입니다.
+        </h1>
+        <p class="hero__subtitle reveal">
+          <span class="sr-only">Frontend Developer</span>
+          <span class="typing" id="typing-text" aria-hidden="true"></span><span class="typing__cursor" aria-hidden="true">|</span>
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--outline">Contact</a>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="About 섹션으로 스크롤">
+        <span class="hero__scroll-mouse" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="about-title">About Me</h2>
+        <div class="about">
+          <figure class="about__image-wrap reveal">
+            <img
+              class="about__image"
+              src="images/profile.png"
+              alt="흰 토끼 인형을 안고 있는 검은 단발머리 인형 사진 (서빛나 프로필 이미지)"
+              width="320"
+              height="320"
+            />
+          </figure>
+          <div class="about__content reveal">
+            <h3 class="about__headline">웹의 기본기를 단단히 다지는 중인 개발자입니다.</h3>
+            <p>
+              안녕하세요! 저는 프레임워크 이전에 브라우저가 실제로 이해하는 언어인
+              HTML, CSS, JavaScript를 깊이 이해하는 것을 목표로 공부하고 있습니다.
+            </p>
+            <p>
+              이 포트폴리오는 외부 라이브러리 없이 순수 JavaScript만으로 만들었으며,
+              다크 모드·햄버거 메뉴·GitHub API 연동·폼 유효성 검사를 모두
+              <strong>"이벤트 → 상태 변경 → DOM 업데이트"</strong> 흐름으로 구현했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="skills-title">Skills</h2>
+        <div class="skills">
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Frontend</h3>
+            <ul class="skill-card__list">
+              <li class="tag">HTML5</li>
+              <li class="tag">CSS3</li>
+              <li class="tag">JavaScript (ES6+)</li>
+              <li class="tag">반응형 웹</li>
+              <li class="tag">웹 접근성</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Learning</h3>
+            <ul class="skill-card__list">
+              <li class="tag">React</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">Node.js</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Language</h3>
+            <ul class="skill-card__list">
+              <li class="tag">Python</li>
+              <li class="tag">C</li>
+              <li class="tag">SQL</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3 class="skill-card__title">Tools</h3>
+            <ul class="skill-card__list">
+              <li class="tag">Git &amp; GitHub</li>
+              <li class="tag">VS Code</li>
+              <li class="tag">Chrome DevTools</li>
+              <li class="tag">Figma</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Projects (GitHub API) ================= -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="projects-title">Projects</h2>
+        <p class="section__desc reveal">
+          GitHub API로 <a id="github-profile-link" href="https://github.com" target="_blank" rel="noopener noreferrer">내 저장소</a> 목록을 실시간으로 불러옵니다.
+        </p>
+
+        <!-- 언어 필터 버튼 (JS가 렌더링) -->
+        <div class="filters" id="project-filters" role="group" aria-label="언어별 프로젝트 필터"></div>
+
+        <!-- 로딩 / 성공 / 에러 / 빈 상태가 이 영역에 렌더링된다 -->
+        <div class="projects" id="projects-container" aria-live="polite" aria-busy="false"></div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="contact-title">Contact</h2>
+        <p class="section__desc reveal">궁금한 점이나 함께하고 싶은 일이 있다면 편하게 연락 주세요.</p>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">이름 <span class="required" aria-hidden="true">*</span></label>
+            <input class="form-input" type="text" id="name" name="name" autocomplete="name" placeholder="이름을 입력해 주세요" aria-describedby="name-error" required />
+            <p class="form-error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">이메일 <span class="required" aria-hidden="true">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error" required />
+            <p class="form-error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">메시지 <span class="required" aria-hidden="true">*</span></label>
+            <textarea class="form-input form-textarea" id="message" name="message" rows="6" placeholder="내용을 입력해 주세요 (10자 이상)" aria-describedby="message-error message-count" required></textarea>
+            <div class="form-meta">
+              <p class="form-error" id="message-error" aria-live="polite"></p>
+              <p class="form-count" id="message-count">0 / 500</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block" id="form-submit">Send</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; <span id="current-year">2026</span> 서빛나. All rights reserved.</p>
+      <ul class="footer__social">
+        <li>
+          <a class="footer__link" id="footer-github" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 창)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a class="footer__link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (새 창)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a class="footer__link" href="mailto:hello@example.com" aria-label="이메일 보내기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 8.2L2.4 6H2v.3l10 6.5 10-6.5V6h-.4L12 12.2z"/></svg>
+            <span>Email</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.41 1.41L11 8.83V20h2V8.83l4.59 4.58L19 12z"/></svg>
+  </button>
+</body>
+</html>
